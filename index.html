@@ -1,6 +1,145 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
   <meta charset="utf-8">
-  <title>RichardSnell</title>
-  <h1>RichardSnellPersonalSite</h1>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Richard Snell</title>
+  <meta name="description" content="The personal site of Richard Snell.">
+  <meta name="theme-color" content="#e6edec">
+  <link rel="canonical" href="https://richardsnell.com/">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://richardsnell.com/">
+  <meta property="og:title" content="Richard Snell">
+  <meta property="og:description" content="Personal domain.">
+  <meta property="og:image" content="https://richardsnell.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Schibsted Grotesk";
+      src: url("schibsted-grotesk.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+
+    :root {
+      --air: #e6edec;
+      --glass: #0e3b43;
+      --ink: #0b2b31;
+      --on-glass: #dbe8e7;
+      --light: #f5a10a;
+      --hinge: 72%;            /* where the ray meets the boundary */
+      --gutter: clamp(1.5rem, 6vw, 6rem);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      background: var(--glass);
+      color: var(--ink);
+      font-family: "Schibsted Grotesk", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      display: grid;
+      grid-template-rows: 58fr 42fr;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    .air {
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem var(--gutter) clamp(1rem, 2.2vw, 2rem);
+      background: var(--air);
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      font-weight: 600;
+      line-height: .95;
+      letter-spacing: -.035em;
+    }
+
+    .glass {
+      position: relative;
+      padding: clamp(1.5rem, 3vw, 2.75rem) var(--gutter) 3rem;
+      color: var(--on-glass);
+    }
+
+    p {
+      max-width: 24ch;
+      font-size: clamp(1.125rem, 1.7vw, 1.625rem);
+      line-height: 1.4;
+    }
+
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--light); outline-offset: 4px; }
+
+    /* Snell's law: 50 degrees in air, 30.7 degrees in glass (n = 1.5) */
+    .ray {
+      position: absolute;
+      top: 0;
+      left: var(--hinge);
+      width: 1px;
+      height: 1px;
+      overflow: visible;
+      pointer-events: none;
+      fill: none;
+    }
+    .beam { stroke: var(--light); stroke-width: 5; stroke-dasharray: 1; }
+    .in  { animation: travel .7s linear both; }
+    .out { animation: travel .9s .7s linear both; }
+    .above { stroke: var(--ink); }
+    .below { stroke: var(--on-glass); }
+    .normal { stroke-dasharray: 5 6; opacity: .5; }
+    .ray text { stroke: none; font-size: 17px; text-anchor: middle; }
+    .ray .t1 { fill: var(--ink); }
+    .ray .t2 { fill: var(--on-glass); }
+
+    @keyframes travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    @media (max-width: 700px) {
+      :root { --hinge: 78%; }
+      h1 { font-size: clamp(3.25rem, 17.5vw, 6rem); }
+      h1 span { display: block; }
+      p { max-width: 14ch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beam { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="air">
+      <h1><span>Richard</span> <span>Snell</span></h1>
+    </div>
+    <div class="glass">
+      <svg class="ray" viewBox="0 0 1 1" aria-hidden="true">
+        <path class="above normal" d="M0 0V-170"/>
+        <path class="below normal" d="M0 0V170"/>
+        <path class="above" d="M0 -70A70 70 0 0 1 53.6 -45"/>
+        <path class="below" d="M0 70A70 70 0 0 1 -35.7 60.2"/>
+        <path class="beam in" pathLength="1" d="M2298 -1928L0 0"/>
+        <path class="beam out" pathLength="1" d="M0 0L-1532 2579"/>
+        <text class="t1" x="41" y="-82">θ₁</text>
+        <text class="t2" x="-27" y="102">θ₂</text>
+      </svg>
+      <p>Personal domain.</p>
+      <!-- To add a contact link, uncomment and edit:
+      <p><a href="mailto:you@example.com">you@example.com</a></p>
+      -->
+    </div>
+  </main>
+</body>
 </html>
